@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   Download,
   Upload,
@@ -913,7 +914,9 @@ export function App() {
             </div>
 
             {!collapsedCards.experience && resume.experience.map((exp, idx) => (
-              <div
+              <motion.div
+                layout
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                 key={exp.id}
                 draggable
                 onDragStart={() => setDragExpIdx(idx)}
@@ -1049,7 +1052,7 @@ export function App() {
                   placeholder="One bullet per line (start with an action verb)"
                   className="w-full px-2 py-1 text-xs border border-slate-200 rounded bg-white"
                 />
-              </div>
+              </motion.div>
             ))}
           </div>
 
